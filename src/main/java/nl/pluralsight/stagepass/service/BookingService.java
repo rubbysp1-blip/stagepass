@@ -48,6 +48,8 @@ public class BookingService {
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
 
+        int tickets = concert.getAvailableSeats() - booking.getNumberOfTickets();
+        concert.setAvailableSeats(tickets);
         return bookingRepository.save(booking);
     }
 

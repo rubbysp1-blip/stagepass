@@ -62,7 +62,8 @@ public class Concert {
     public int getTotalSeats() { return totalSeats; }
     public void setTotalSeats(int totalSeats) { this.totalSeats = totalSeats; }
 
-    public int getAvailableSeats() { return availableSeats; }
+    public int getAvailableSeats() {
+        return availableSeats; }
     public void setAvailableSeats(int availableSeats) { this.availableSeats = availableSeats; }
 
     public BigDecimal getTicketPrice() { return ticketPrice; }
