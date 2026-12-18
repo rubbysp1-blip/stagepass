@@ -45,9 +45,9 @@ public class VenueController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteVenue(@PathVariable Long id) {
-        if (venueService.deleteVenue(id)) {
-            return ResponseEntity.ok().build();
+        if (!venueService.deleteVenue(id)) {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 }
