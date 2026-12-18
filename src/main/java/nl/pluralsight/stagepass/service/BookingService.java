@@ -42,7 +42,8 @@ public class BookingService {
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
 
         // Compute total price
-        booking.setTotalPrice(BigDecimal.ZERO);
+        BigDecimal ticketPrice = new BigDecimal(booking.getNumberOfTickets()).multiply(concert.getTicketPrice());
+        booking.setTotalPrice(ticketPrice);
 
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
